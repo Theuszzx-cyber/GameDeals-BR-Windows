@@ -1,0 +1,55 @@
+name: Gerar APK do GameDeals BR
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "desktop/www/**"
+      - "mobile/**"
+      - ".github/workflows/build-android.yml"
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar projeto
+        uses: actions/checkout@v4
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Preparar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Copiar aplicativo web
+        run: |
+          mkdir -p mobile/www
+          cp -R desktop/www/. mobile/www/
+
+      - name: Instalar dependências Android
+        working-directory: mobile
+        run: npm install
+
+      - name: Criar projeto Android
+        working-directory: mobile
+        run: npx cap add android
+
+      - name: Gerar APK
+        working-directory: mobile
+        run: npm run build:android
+
+      - name: Disponibilizar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: GameDeals_BR_Android
+          path: mobile/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
