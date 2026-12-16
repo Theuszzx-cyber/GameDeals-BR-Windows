@@ -1,9 +1,37 @@
-const { app, BrowserWindow, shell } = require('electron');
-const path = require('path');
-function createWindow(){
- const win = new BrowserWindow({width:1280,height:820,minWidth:360,minHeight:600,autoHideMenuBar:true,icon:path.join(__dirname,'www','icon.ico'),webPreferences:{nodeIntegration:false,contextIsolation:true}});
- win.loadFile(path.join(__dirname,'www','index.html'));
- win.webContents.setWindowOpenHandler(({url})=>{shell.openExternal(url);return {action:'deny'};});
-}
-app.whenReady().then(()=>{createWindow();app.on('activate',()=>{if(BrowserWindow.getAllWindows().length===0)createWindow();});});
-app.on('window-all-closed',()=>{if(process.platform!=='darwin')app.quit();});
+
+name: Gerar EXE do GameDeals BR
+
+on:
+  workflow_dispatch:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Baixar projeto
+        uses: actions/checkout@v4
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalar dependências
+        working-directory: "área de trabalho"
+        run: npm install
+
+      - name: Compilar executáveis
+        working-directory: "área de trabalho"
+        run: npm run dist
+
+      - name: Disponibilizar executáveis
+        uses: actions/upload-artifact@v4
+        with:
+          name: GameDeals_BR_Windows
+          path: "área de trabalho/dist/*.exe"
+          if-no-files-found: error
