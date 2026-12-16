@@ -1,0 +1,32 @@
+name: Gerar EXE do GameDeals BR
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - name: Baixar projeto
+        uses: actions/checkout@v4
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Instalar dependências
+        working-directory: desktop
+        run: npm install
+      - name: Compilar executáveis
+        working-directory: desktop
+        run: npm run dist
+      - name: Disponibilizar executáveis
+        uses: actions/upload-artifact@v4
+        with:
+          name: GameDeals_BR_Windows
+          path: desktop/dist/*.exe
+          if-no-files-found: error
