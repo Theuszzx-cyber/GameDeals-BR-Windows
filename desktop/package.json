@@ -1,0 +1,35 @@
+{
+  "name": "gamedeals-br",
+  "version": "1.0.0",
+  "description": "GameDeals BR - catálogo de jogos e promoções",
+  "main": "main.js",
+  "scripts": {
+    "dist": "electron-builder --win nsis portable"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "br.com.gamedealsbr",
+    "productName": "GameDeals BR",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "www/**/*"
+    ],
+    "win": {
+      "icon": "www/icon.ico",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

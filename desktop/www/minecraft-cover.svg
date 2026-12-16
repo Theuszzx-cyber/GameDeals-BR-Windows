@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#55b8ef"/><stop offset="1" stop-color="#b7e7ff"/></linearGradient></defs>
+<rect width="640" height="360" fill="url(#sky)"/><rect y="238" width="640" height="122" fill="#4c9b3c"/>
+<path d="M0 238h110v-42h74v42h90v-58h86v58h80v-34h82v34h118v122H0z" fill="#367d32"/>
+<g fill="#765037"><rect x="70" y="170" width="75" height="90"/><rect x="100" y="130" width="15" height="45"/><rect x="390" y="155" width="72" height="105"/></g>
+<g fill="#39a844"><rect x="60" y="160" width="95" height="35"/><rect x="380" y="140" width="92" height="35"/></g>
+<g fill="#7a4d2b"><rect x="0" y="278" width="640" height="82"/></g><g fill="#5f9d3d"><rect x="0" y="268" width="640" height="18"/></g>
+<rect x="235" y="135" width="90" height="90" fill="#b87945"/><rect x="235" y="135" width="90" height="20" fill="#d89a5a"/><rect x="250" y="165" width="18" height="18" fill="#3c2b20"/><rect x="292" y="165" width="18" height="18" fill="#3c2b20"/><rect x="260" y="198" width="40" height="10" fill="#3c2b20"/>
+<rect x="18" y="18" width="604" height="64" rx="10" fill="#17251b" opacity=".88"/><text x="320" y="62" text-anchor="middle" font-family="Arial,sans-serif" font-size="42" font-weight="900" fill="#fff">MINECRAFT</text>
+</svg>

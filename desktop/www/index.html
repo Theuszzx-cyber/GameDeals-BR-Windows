@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100b18">
+<meta name="description" content="GameDeals BR: promoções, jogos gratuitos e lista de desejos para Steam, Epic Games, Xbox e PlayStation.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.ico?v=6" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="icon-192.png?v=6"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=6"><link rel="apple-touch-icon" href="icon-192.png?v=6">
+<title>GameDeals BR</title>
+<style>
+:root{color-scheme:dark;--bg:#0c0912;--panel:#17111f;--panel2:#21172d;--text:#f5efff;--muted:#b7a9c8;--line:#352544;--purple:#9b5cff;--green:#8ee6b0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#302044 0,#0c0912 55%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{padding:20px 16px 14px;max-width:1000px;margin:auto}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#b77aff,#6427b8);display:grid;place-items:center;font-size:25px;box-shadow:0 8px 28px #8b4bd544}h1{font-size:24px;margin:0}.sub{color:var(--muted);margin:4px 0 0;font-size:13px}
+main{max-width:1000px;margin:auto;padding:0 14px 42px}.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:10px 0 14px}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:12px 8px;border-radius:13px;font-weight:750;cursor:pointer}.tab.active{background:linear-gradient(135deg,#542b83,#32194e);border-color:#a66bff;color:white;box-shadow:0 5px 18px #8d4bd52a}
+.toolbar{display:flex;gap:8px;margin-bottom:12px}.search{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--text);font:inherit;outline:none}.search:focus{border-color:var(--purple)}button{font:inherit}.action{border:1px solid var(--line);background:var(--panel2);color:white;border-radius:12px;padding:0 13px;font-weight:700;cursor:pointer}.action:disabled{opacity:.5}
+.info{background:#21172d;border:1px solid #4b3263;color:#ddccef;border-radius:12px;padding:11px 13px;font-size:12px;line-height:1.5;margin:10px 0 15px}.info.error{border-color:#8b4545;background:#2a171d;color:#ffd5d5}
+.head{display:flex;justify-content:space-between;align-items:center;margin:16px 2px 10px}.head h2{font-size:17px;margin:0}.pill{font-size:10px;color:#d9c2ff;background:#38234f;padding:5px 9px;border-radius:99px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.card{background:linear-gradient(150deg,#1d1528,#130f1a);border:1px solid var(--line);border-radius:16px;padding:13px;display:flex;flex-direction:column;gap:9px;min-width:0}.cover{width:100%;height:125px;object-fit:cover;border-radius:10px;background:#281d35}.cardtop{display:flex;justify-content:space-between;gap:7px;align-items:center}.store{font-size:10px;color:#e0c9ff;background:#332044;border-radius:7px;padding:5px 8px;font-weight:750}.discount{font-size:11px;color:#a6f0c0;font-weight:800}.game{font-size:16px;font-weight:780;line-height:1.3}.prices{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.sale{font-size:17px;font-weight:800;color:#a6f0c0}.old{font-size:12px;color:#9889a6;text-decoration:line-through}.muted{font-size:12px;color:var(--muted);line-height:1.45}.actions{display:flex;gap:8px;margin-top:auto}.link{display:inline-block;text-align:center;text-decoration:none;background:linear-gradient(135deg,#a76aff,#7138c9);color:white;font-weight:750;padding:10px 12px;border-radius:10px;font-size:12px;flex:1}.save{border:1px solid var(--line);background:#21172d;color:#e9dcf7;border-radius:10px;padding:0 12px;cursor:pointer;font-size:17px}.empty{border:1px dashed #4a365d;border-radius:14px;padding:25px;text-align:center;color:var(--muted);grid-column:1/-1}.loading{padding:26px;text-align:center;color:var(--muted);grid-column:1/-1}.favbar{display:flex;align-items:center;justify-content:space-between;margin:12px 2px;color:var(--muted);font-size:12px}.favbar button{background:none;border:0;color:#d6b7ff;text-decoration:underline;cursor:pointer}.xboxbox{background:linear-gradient(145deg,#1b2a20,#17111f);border:1px solid #34543b;border-radius:16px;padding:18px;line-height:1.5}.xboxbox h3{margin:0 0 8px}.suggestions{display:grid;gap:6px;max-height:240px;overflow:auto}.suggestion{width:100%;text-align:left;border:1px solid var(--line);background:#21172d;color:var(--text);padding:9px 11px;border-radius:9px;cursor:pointer}.suggestion:hover{border-color:var(--purple);background:#30203f}.suggestion-note{font-size:11px;color:var(--muted)}.xboxbox p{color:var(--muted);font-size:13px}.footer{color:#8e809f;font-size:11px;text-align:center;padding:22px 8px 0;line-height:1.55}
+@media(max-width:620px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:420px){h1{font-size:21px}.tab{font-size:12px;padding:11px 4px}.action{padding:0 10px}.cards{grid-template-columns:1fr 1fr;gap:8px}.card{padding:9px}.cover{height:90px}.game{font-size:14px}.sale{font-size:15px}.link{padding:9px 5px}.save{padding:0 9px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">🎮</div><div><h1>GameDeals BR</h1><p class="sub">Ofertas e jogos grátis em um só lugar.</p></div></div></header>
+<main>
+<nav class="tabs" aria-label="Lojas">
+<button class="tab active" data-store="steam">Steam</button><button class="tab" data-store="epic">Epic Games</button><button class="tab" data-store="xbox">Xbox</button><button class="tab" data-store="playstation">PlayStation</button><button class="tab" data-store="wishlist">Minha lista</button>
+</nav>
+<div class="toolbar"><input id="search" class="search" type="search" placeholder="Buscar jogo..." aria-label="Buscar jogo"><button class="action" id="refresh">↻ Atualizar</button></div>
+<div class="info" id="status" role="status">Carregando ofertas atuais…</div>
+<div class="favbar"><span id="count">0 favoritos salvos neste aparelho</span><button id="showFavs">Ver favoritos</button></div>
+<div class="head"><h2 id="heading">Ofertas da Steam</h2><span class="pill" id="pill">AO VIVO</span></div>
+<section id="cards" class="cards"><div class="loading">Buscando ofertas…</div></section>
+<div class="footer">GameDeals BR • Projeto pessoal<br>Atualização somente quando a pessoa clicar em “Atualizar”. Steam: destaques, ofertas e jogos grátis. Epic: jogos grátis permanentes e promoções gratuitas ativas. Xbox e PlayStation: catálogos selecionados de jogos grátis com links oficiais; descontos pagos são confirmados nas lojas.<br>Preços e disponibilidade podem mudar; confirme na loja antes de adicionar à biblioteca.</div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+let store="steam",allData={steam:[],epic:[],xbox:[],playstation:[]},favorites=JSON.parse(localStorage.getItem("gdb_favs")||"[]"),watchlist=JSON.parse(localStorage.getItem("gdb_watchlist")||"[]"),onlyFavs=false;
+const urls={steam:"https://store.steampowered.com/specials/?l=brazilian",epic:"https://store.epicgames.com/pt-BR/free-games",xbox:"https://www.xbox.com/pt-BR/games/all-games?cat=onsale",xboxFree:"https://www.xbox.com/pt-BR/games/free-to-play",psDeals:"https://store.playstation.com/pt-br/pages/deals",psFree:"https://store.playstation.com/pt-br/category/30749d2c-738f-4c36-9d6b-7ed517cca9ee/2/"};
+const money=v=>{if(typeof v!=="number")return "Preço indisponível";return (v/100).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})};
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function setStatus(msg,error=false){$("#status").textContent=msg;$("#status").classList.toggle("error",error)}
+function updateFavCount(){$("#count").textContent=`${favorites.length} favorito(s) salvo(s) neste aparelho`;$("#showFavs").textContent=onlyFavs?"Ver todas":"Ver favoritos"}
+function saveFav(item){const id=item.id;if(favorites.some(x=>x.id===id))favorites=favorites.filter(x=>x.id!==id);else favorites.unshift(item);localStorage.setItem("gdb_favs",JSON.stringify(favorites));updateFavCount();render()}
+function cardHTML(x){
+ const fav=favorites.some(f=>f.id===x.id);
+ return `<article class="card">${x.image?`<img class="cover" src="${esc(x.image)}" alt="" loading="lazy" onerror="this.style.display='none'">`:""}
+ <div class="cardtop"><span class="store">${esc(x.store)}</span><span class="discount">${esc(x.badge||"Oferta")}</span></div>
+ <div class="game">${esc(x.title)}</div>
+ <div class="prices">${x.price?`<span class="sale">${esc(x.price)}</span>`:""}${x.old?`<span class="old">${esc(x.old)}</span>`:""}</div>
+ <div class="muted">${esc(x.note||"Consulte a loja para confirmar a oferta e a disponibilidade.")}</div>
+ <div class="actions"><a class="link" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Abrir loja ↗</a><button class="save" data-fav="${esc(x.id)}" aria-label="${fav?"Remover dos favoritos":"Salvar nos favoritos"}">${fav?"★":"☆"}</button></div></article>`;
+}
+function render(){
+ updateFavCount();
+ const headings={steam:"Catálogo Steam: ofertas, lançamentos e grátis",epic:"Epic Games: jogos grátis e promoções disponíveis",xbox:"Xbox: jogos grátis e ofertas",playstation:"PlayStation: jogos grátis e ofertas",wishlist:"Minha lista de jogos"};
+ $("#heading").textContent=onlyFavs?"Seus favoritos":headings[store];
+ if(store==="wishlist"&&!onlyFavs){
+  $("#pill").textContent="JOGOS SALVOS";
+  const rows=watchlist.map((w,i)=>`<article class="card"><div class="cardtop"><span class="store">${esc(w.platform)}</span><span class="discount">Preferência: ${Number(w.target)||80}%+</span></div><div class="game">${esc(w.title)}</div><div class="muted">Jogo salvo na sua lista. Abra a loja para conferir disponibilidade e adicionar à biblioteca.</div><div class="actions"><a class="link" href="${esc(w.url||storeSearchUrl(w.platform,w.title))}" target="_blank" rel="noopener noreferrer">Encontrar na loja ↗</a><button class="save" data-remove-watch="${i}" aria-label="Remover">×</button></div></article>`).join("");
+  const available=[...new Set([...gameSuggestions,...allData.steam.map(g=>g.title),...allData.epic.map(g=>g.title)])].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  $("#cards").innerHTML=`<div class="xboxbox" style="grid-column:1/-1"><h3>🎮 Minha lista de jogos</h3><p>Digite uma franquia ou o nome de um jogo. As versões relacionadas aparecem logo abaixo.</p><form id="watchForm" style="display:grid;gap:8px"><input class="search" id="watchTitle" name="title" placeholder="Pesquisar jogo ou franquia…" autocomplete="off" required><div id="gameSuggestions" class="suggestions" aria-live="polite"><span class="suggestion-note">Comece digitando, por exemplo: Need for Speed, GTA, Minecraft ou Forza.</span></div><select class="search" name="platform"><option>Steam</option><option>Epic Games</option><option>Xbox</option><option>PlayStation</option></select><label class="suggestion-note" for="discountTarget">Preferência de desconto</label><select class="search" id="discountTarget" name="target"><option value="80">Mostrar quando tiver 80% ou mais de desconto</option><option value="90">Mostrar quando tiver 90% ou mais de desconto</option></select><button class="link" type="submit">＋ Adicionar jogo à minha lista</button></form><p>Não é necessário informar preço. A preferência de desconto fica salva junto com o jogo.</p></div>${rows||'<div class="empty">Sua lista está vazia. Pesquise um jogo acima para começar.</div>'}`;
+  const titleInput=$("#watchTitle"), suggestionBox=$("#gameSuggestions");
+  const showSuggestions=()=>{const q=titleInput.value.trim().toLocaleLowerCase('pt-BR');if(!q){suggestionBox.innerHTML='<span class="suggestion-note">Comece digitando o nome de uma franquia ou jogo.</span>';return;}const normalized=q==='gta'||q==='grand theft auto'?'grand theft auto':q==='nfs'||q==='need for speed'?'need for speed':q;const matches=available.filter(t=>t.toLocaleLowerCase('pt-BR').includes(normalized)).slice(0,18);const exact=matches.some(t=>t.toLocaleLowerCase('pt-BR')===q);suggestionBox.innerHTML=matches.map(t=>`<button type="button" class="suggestion" data-pick-game="${esc(t)}">${esc(t)}</button>`).join('')+(!exact?`<button type="button" class="suggestion" data-pick-game="${esc(titleInput.value.trim())}">Usar “${esc(titleInput.value.trim())}”</button>`:'')+(matches.length?'':'<span class="suggestion-note">Nenhuma versão cadastrada; você pode usar o nome digitado.</span>');};
+  titleInput.addEventListener('input',showSuggestions);suggestionBox.addEventListener('click',e=>{const b=e.target.closest('[data-pick-game]');if(b){titleInput.value=b.dataset.pickGame;showSuggestions();}});
+  return;
+ }
+ if(store==="xbox"&&!onlyFavs){
+  let list=allData.xbox;const q=$("#search").value.trim().toLowerCase();if(q)list=list.filter(x=>x.title.toLowerCase().includes(q));
+  $("#pill").textContent="FREE TO PLAY";
+  const intro=`<div class="xboxbox" style="grid-column:1/-1"><h3>Xbox — catálogo de jogos e ofertas</h3><p>Jogos gratuitos, títulos populares e jogos com acesso pelo Game Pass. Os preços e descontos pagos são confirmados na Microsoft Store; não exibimos valores estimados.</p><div class="actions"><a class="link" href="${urls.xboxFree}" target="_blank" rel="noopener noreferrer">Todos os jogos grátis ↗</a><a class="link" href="${urls.xbox}" target="_blank" rel="noopener noreferrer">Ver promoções ↗</a></div></div>`;
+  $("#cards").innerHTML=intro+(list.length?list.map(cardHTML).join(""):'<div class="empty">Nenhum jogo encontrado. Tente outra busca.</div>');return
+ }
+ if(store==="playstation"&&!onlyFavs){
+  let list=allData.playstation;const q=$("#search").value.trim().toLowerCase();if(q)list=list.filter(x=>x.title.toLowerCase().includes(q));
+  $("#pill").textContent="GRÁTIS PARA JOGAR";
+  const intro=`<div class="xboxbox" style="grid-column:1/-1"><h3>PlayStation Store — jogos grátis</h3><p>Catálogo de jogos free-to-play identificados na loja brasileira. As capas ilustram os jogos; o botão abre a busca do título na PlayStation Store para confirmar a edição e a disponibilidade.</p><div class="actions"><a class="link" href="${urls.psFree}" target="_blank" rel="noopener noreferrer">Ver catálogo oficial de grátis ↗</a><a class="link" href="${urls.psDeals}" target="_blank" rel="noopener noreferrer">Ver promoções oficiais ↗</a></div><p>As promoções com preço e percentual só serão exibidas quando houver uma fonte confiável para confirmar os valores atuais.</p></div>`;
+  $("#cards").innerHTML=intro+(list.length?list.map(cardHTML).join(""):'<div class="empty">Nenhum jogo encontrado. Tente outra busca.</div>');return;
+ }
+ let list=onlyFavs?favorites:(allData[store]||[]);const q=$("#search").value.trim().toLowerCase();if(q)list=list.filter(x=>x.title.toLowerCase().includes(q));
+ $("#pill").textContent=onlyFavs?"SALVOS":"AO VIVO";const storeLinks=store==="steam"?`<div class="xboxbox" style="grid-column:1/-1"><h3>Steam — grátis e ofertas</h3><a class="link" href="https://store.steampowered.com/genre/Free%20to%20Play/?l=brazilian" target="_blank" rel="noopener noreferrer">Ver jogos grátis ↗</a></div>`:store==="epic"?`<div class="xboxbox" style="grid-column:1/-1"><h3>Epic Games — grátis e ofertas</h3><div class="actions"><a class="link" href="${urls.epic}" target="_blank" rel="noopener noreferrer">Jogos grátis ↗</a><a class="link" href="https://store.epicgames.com/pt-BR/sales-and-specials" target="_blank" rel="noopener noreferrer">Todas as ofertas ↗</a></div></div>`:"";$("#cards").innerHTML=storeLinks+(list.length?list.map(cardHTML).join(""):'<div class="empty">Nenhum jogo encontrado. Tente atualizar ou mudar de aba.</div>');
+}
+function moneyBR(v){return Number(v).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
+function checkWatchAlerts(){
+ let alerts=[];
+ for(const w of watchlist){const pool=w.platform==="Steam"?allData.steam:w.platform==="Epic Games"?allData.epic:[];const found=pool.find(x=>x.title.toLowerCase()===w.title.toLowerCase()&&x.discount>=w.target);
+  if(found&&w.lastAlertId!==found.id+":"+found.discount){w.lastAlertId=found.id+":"+found.discount;alerts.push(`${found.title} chegou a ${found.discount}% de desconto!`)}
+ }
+ if(alerts.length){localStorage.setItem("gdb_watchlist",JSON.stringify(watchlist));setStatus("🔔 Alerta de preço: "+alerts.join(" • "));if("Notification" in window&&Notification.permission==="granted")alerts.forEach(a=>new Notification("GameDeals BR",{body:a}));}
+}
+const steamFreeCatalog=[
+ [570,"Dota 2"],[730,"Counter-Strike 2"],[230410,"Warframe"],[1172470,"Apex Legends"],
+ [578080,"PUBG: BATTLEGROUNDS"],[440,"Team Fortress 2"],[238960,"Path of Exile"],
+ [1085660,"Destiny 2"],[291550,"Brawlhalla"],[304930,"Unturned"],
+ [2073850,"THE FINALS"]
+];
+function steamFreeCards(){return steamFreeCatalog.map(([id,title])=>({id:"steam-"+id,title,store:"Steam",image:`https://cdn.akamai.steamstatic.com/steam/apps/${id}/header.jpg`,url:`https://store.steampowered.com/app/${id}/`,price:"Grátis para jogar",old:"",badge:"FREE TO PLAY",discount:100,note:"Página oficial do jogo na Steam. Alguns itens, expansões ou compras opcionais podem ser pagos."}));}
+const playstationFreeCatalog=[
+ {title:"Warframe",appid:230410},
+ {title:"Apex Legends",appid:1172470},
+ {title:"Rocket League",appid:252950},
+ {title:"Brawlhalla",appid:291550},
+ {title:"Fall Guys",appid:1097150},
+ {title:"PUBG: BATTLEGROUNDS",appid:578080},
+ {title:"The Sims 4",appid:1222670}
+];
+function playstationFreeCards(){return playstationFreeCatalog.map(g=>({id:"ps-free-"+g.appid,title:g.title,store:"PlayStation",image:`https://cdn.akamai.steamstatic.com/steam/apps/${g.appid}/header.jpg`,url:`https://store.playstation.com/pt-br/search/${encodeURIComponent(g.title)}`,price:"Grátis para jogar",old:"",badge:"FREE TO PLAY",discount:100,note:"Jogo listado como gratuito na PlayStation Store. Abra a loja para confirmar a versão PS4/PS5 e a disponibilidade na sua conta."}));}
+const epicFreeCatalog=[
+ {title:"Fortnite",id:"fortnite",appid:0,image:"https://image.api.playstation.com/vulcan/ap/rnd/202605/1305/c0fc8d262a1c6c21490cc664dd5959112b059e2a64207865.png"},
+ {title:"Rocket League",id:"rocket-league",appid:252950},
+ {title:"Fall Guys",id:"fall-guys",appid:1097150},
+ {title:"Genshin Impact",id:"genshin-impact",appid:0,image:"https://cdn.mos.cms.futurecdn.net/gQAjzAdPWGSYwdNPRAtdZG.jpg"},
+ {title:"Honkai: Star Rail",id:"honkai-star-rail",appid:0,image:"https://images.igdb.com/igdb/image/upload/t_original/ar5bjo.jpg"},
+ {title:"Marvel Rivals",id:"marvel-rivals",appid:2767030},{title:"Apex Legends",id:"apex-legends",appid:1172470},
+ {title:"Warframe",id:"warframe",appid:230410},{title:"PUBG: BATTLEGROUNDS",id:"pubg",appid:578080}
+];
+function epicFreeCards(){return epicFreeCatalog.map(g=>({id:"epic-free-"+g.id,title:g.title,store:"Epic Games",image:g.image||(g.appid?`https://cdn.akamai.steamstatic.com/steam/apps/${g.appid}/header.jpg`:""),url:`https://store.epicgames.com/pt-BR/p/${g.id}`,price:"Grátis para jogar",old:"",badge:"FREE TO PLAY",discount:100,note:"Jogo free-to-play do catálogo Epic. Compras opcionais podem existir; abra a página oficial para confirmar a disponibilidade."}));}
+const xboxCatalog=[
+ // Jogos gratuitos confirmados na listagem oficial da Microsoft Store.
+ {title:"Fortnite Battle Royale",appid:0,image:"https://image.api.playstation.com/vulcan/ap/rnd/202605/1305/c0fc8d262a1c6c21490cc664dd5959112b059e2a64207865.png",kind:"free"},
+ {title:"Roblox",appid:0,image:"https://store-images.s-microsoft.com/image/apps.23943.68327322396008232.8cc4039b-1a14-4047-b6b3-a8ff7c524720.2bbbb126-d4b8-4e07-bb7e-00cf1a9f32a2",kind:"free"},
+ {title:"eFootball",appid:1665460,kind:"free"},{title:"Tom Clancy's Rainbow Six Siege — Acesso Gratuito",appid:359550,image:"https://cdn.mos.cms.futurecdn.net/kUUHzR74XUdkxEr6awfGWK.jpg",kind:"free",note:"Acesso gratuito a modos selecionados; outros conteúdos podem ser pagos."},
+ {title:"Stumble Guys",appid:1677740,kind:"free"},{title:"Marvel Rivals",appid:2767030,kind:"free"},{title:"Fall Guys",appid:1097150,kind:"free"},
+ {title:"Apex Legends",appid:1172470,kind:"free"},{title:"PUBG: BATTLEGROUNDS",appid:578080,kind:"free"},{title:"Warframe",appid:230410,kind:"free"},
+ {title:"Delta Force",appid:2507950,kind:"free"},{title:"Fishing Planet",appid:380600,kind:"free"},{title:"Disney Speedstorm",appid:1537830,kind:"free"},
+ {title:"UFL",appid:0,kind:"free"},{title:"Battlefield REDSEC",appid:0,kind:"free"},{title:"Path of Exile 2",appid:2694490,kind:"free"},
+ {title:"Halo Infinite — Multijogador",appid:1240440,kind:"free",note:"O modo multijogador é gratuito; campanha e conteúdos adicionais podem ser pagos."},
+ {title:"Overwatch 2",appid:2357570,kind:"free"},{title:"Call of Duty: Warzone",appid:1962660,kind:"free"},
+ // Jogos pagos/populares: aparecem para descoberta, sem preço ou desconto inventado.
+ {title:"Minecraft",appid:0,image:"minecraft-cover.svg",kind:"check",note:"Jogo pago. Consulte o preço e as edições disponíveis na Microsoft Store."},
+ {title:"Forza Horizon 5",appid:1551360,kind:"check"},{title:"Halo: The Master Chief Collection",appid:976730,kind:"check"},
+ {title:"Sea of Thieves",appid:1172620,kind:"check"},{title:"Red Dead Redemption 2",appid:1174180,kind:"check"},
+ {title:"Grand Theft Auto V",appid:0,kind:"check"},{title:"Mortal Kombat 1",appid:1971870,kind:"check"},
+ {title:"Resident Evil 4",appid:2050650,kind:"check"},{title:"Cyberpunk 2077",appid:1091500,kind:"check"},
+ {title:"Hogwarts Legacy",appid:990080,kind:"check"},{title:"The Witcher 3: Wild Hunt",appid:292030,kind:"check"}
+];
+function xboxCards(){return xboxCatalog.map(g=>({id:"xbox-"+g.title.toLowerCase().replace(/[^a-z0-9]+/g,"-"),title:g.title,store:"Xbox",image:g.image||(g.appid?`https://cdn.akamai.steamstatic.com/steam/apps/${g.appid}/header.jpg`:""),url:g.title==="Roblox"?"https://www.xbox.com/pt-BR/games/store/roblox/9nblgggzm6wm":g.title.includes("Rainbow Six")?"https://www.xbox.com/pt-BR/games/store/tom-clancys-rainbow-six-siege/9mxv7svw8d84":`https://www.xbox.com/pt-BR/search?q=${encodeURIComponent(g.title)}`,price:g.kind==="free"?"Grátis para jogar":"Consultar preço",old:"",badge:g.kind==="free"?"FREE TO PLAY":"VER NA LOJA",discount:g.kind==="free"?100:0,note:g.note||(g.kind==="free"?"Jogo listado como gratuito na Microsoft Store. Compras opcionais podem existir.":"Preço e promoções variam. Consulte a página oficial da Microsoft Store.")}));}
+async function fetchSteam(){
+ // The Steam storefront returns regional BRL values; use a public CORS relay because the storefront does not expose browser CORS headers.
+ const target="https://store.steampowered.com/api/featuredcategories/?cc=br&l=brazilian";
+ const response=await fetch("https://proxy.cors.dev/"+target,{signal:AbortSignal.timeout(15000)});
+ if(!response.ok)throw new Error("Steam respondeu com erro ("+response.status+").");
+ const data=await response.json();let items=[];
+ for(const key of ["specials","top_sellers","new_releases","coming_soon"]){const group=data[key];if(group&&Array.isArray(group.items))items.push(...group.items.map(g=>({
+ id:"steam-"+g.id,title:g.name,store:"Steam",image:g.header_image||g.large_capsule_image||"",url:g.url||`https://store.steampowered.com/app/${g.id}/`,
+ price:typeof g.final_price==="number"?money(g.final_price):"",old:typeof g.original_price==="number"&&g.original_price>g.final_price?money(g.original_price):"",
+ badge:g.discount_percent?`-${g.discount_percent}%`:(key==="specials"?"Oferta":"Destaque"),discount:Number(g.discount_percent||0),
+ note:g.discount_percent?`Desconto de ${g.discount_percent}% na loja brasileira.`:"Preço e disponibilidade na loja Steam."
+ })))}
+ const unique=[...new Map([...items,...steamFreeCards()].map(x=>[x.id,x])).values()];
+ unique.sort((a,b)=>{const score=x=>x.discount>=90?5:x.discount>=80?4:x.discount===100?3:x.store==="Steam"?2:1;return score(b)-score(a)});
+ if(!unique.length)throw new Error("A Steam não retornou jogos neste momento.");return unique;
+}
+async function fetchEpic(){
+ // Public Epic promotion feed; endpoint is undocumented and accessed through a CORS relay.
+ const target="https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions?locale=pt-BR&country=BR&allowCountries=BR";
+ const response=await fetch("https://proxy.cors.dev/"+target,{signal:AbortSignal.timeout(15000)});
+ if(!response.ok)throw new Error("Epic Games respondeu com erro ("+response.status+").");
+ const data=await response.json();const elements=data?.data?.Catalog?.searchStore?.elements||[];
+ const result=[];
+ for(const g of elements){
+  if(g.offerType&&g.offerType!=="BASE_GAME")continue;
+  const promos=g.promotions?.promotionalOffers||[];
+  const active=promos.flatMap(p=>p.promotionalOffers||[]).find(p=>typeof p.discountSetting?.discountPercentage==="number");
+  if(!active)continue;
+  const slug=g.productSlug||g.urlSlug||g.offerMappings?.[0]?.pageSlug||"";
+  const total=g.price?.totalPrice||{};const fmt=total.fmtPrice||{};const discount=Number(total.discountPrice)===0?100:Number(active.discountSetting.discountPercentage||0);
+  result.push({id:"epic-"+g.id,title:g.title,store:"Epic Games",image:g.keyImages?.find(i=>i.type==="DieselStoreFrontWide")?.url||g.keyImages?.[0]?.url||"",url:slug?`https://store.epicgames.com/pt-BR/p/${slug}`:urls.epic,price:fmt.discountPrice|| (discount===100?"Grátis":"Preço na loja"),old:fmt.originalPrice||"",badge:discount===100?"Grátis":`-${discount}%`,discount,note:active.endDate?`Oferta até ${new Date(active.endDate).toLocaleString("pt-BR")}. Confira o prazo e o preço na Epic.`:"Oferta ativa; confirme o preço na Epic."});
+ }
+ return [...new Map([...epicFreeCards(),...result].map(x=>[x.id,x])).values()];
+}
+async function load(){
+ $("#refresh").disabled=true;setStatus("Atualizando ofertas…");
+ allData.playstation=playstationFreeCards();allData.xbox=xboxCards();allData.epic=epicFreeCards();
+ const results=await Promise.allSettled([fetchSteam(),fetchEpic()]);
+ if(results[0].status==="fulfilled")allData.steam=results[0].value;
+ if(results[1].status==="fulfilled")allData.epic=results[1].value;
+ const errs=[];if(results[0].status==="rejected")errs.push("Steam: "+results[0].reason.message);if(results[1].status==="rejected")errs.push("Epic: "+results[1].reason.message);
+ const stamp=new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+ setStatus(errs.length?`Atualizado às ${stamp}, mas algumas fontes falharam: ${errs.join(" • ")}. Tente novamente mais tarde.`:`Ofertas atualizadas às ${stamp}. Steam e Epic consultadas; catálogos grátis do Xbox e PlayStation carregados.`);
+ $("#refresh").disabled=false;render();
+}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{store=b.dataset.store;onlyFavs=false;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));$("#search").value="";render()}));
+$("#search").addEventListener("input",render);$("#refresh").addEventListener("click",load);
+$("#showFavs").addEventListener("click",()=>{onlyFavs=!onlyFavs;render()});
+$("#cards").addEventListener("click",e=>{const b=e.target.closest("[data-fav]");if(!b)return;const item=[...allData.steam,...allData.epic,...allData.xbox,...allData.playstation,...favorites].find(x=>x.id===b.dataset.fav);if(item)saveFav(item)});
+function storeSearchUrl(platform,title){const q=encodeURIComponent(title);if(platform==="Steam")return `https://store.steampowered.com/search/?term=${q}`;if(platform==="Epic Games")return `https://store.epicgames.com/pt-BR/browse?q=${q}`;if(platform==="Xbox")return `https://www.xbox.com/pt-BR/search?q=${q}`;return `https://store.playstation.com/pt-br/search/${q}`}
+const gameSuggestions=[
+"Need for Speed","Need for Speed Most Wanted (2005)","Need for Speed Most Wanted (2012)","Need for Speed Underground","Need for Speed Underground 2","Need for Speed Carbon","Need for Speed ProStreet","Need for Speed Undercover","Need for Speed Shift","Need for Speed Hot Pursuit (2010)","Need for Speed The Run","Need for Speed Rivals","Need for Speed (2015)","Need for Speed Payback","Need for Speed Heat","Need for Speed Unbound",
+"Grand Theft Auto","Grand Theft Auto III","Grand Theft Auto: Vice City","Grand Theft Auto: San Andreas","Grand Theft Auto IV","Grand Theft Auto V","Grand Theft Auto Online",
+"Red Dead Redemption","Red Dead Redemption 2","Minecraft","Minecraft Dungeons","Minecraft Legends",
+"Forza Horizon","Forza Horizon 2","Forza Horizon 3","Forza Horizon 4","Forza Horizon 5","Forza Motorsport","Forza Motorsport 7",
+"The Witcher","The Witcher 2: Assassins of Kings","The Witcher 3: Wild Hunt","Cyberpunk 2077","Elden Ring","Dark Souls Remastered","Dark Souls II","Dark Souls III","Sekiro: Shadows Die Twice","Hogwarts Legacy",
+"God of War (2005)","God of War II","God of War III","God of War (2018)","God of War Ragnarök",
+"Marvel's Spider-Man Remastered","Marvel's Spider-Man: Miles Morales","Marvel's Spider-Man 2","Resident Evil 2","Resident Evil 3","Resident Evil 4","Resident Evil 7","Resident Evil Village",
+"Assassin's Creed","Assassin's Creed II","Assassin's Creed Brotherhood","Assassin's Creed Revelations","Assassin's Creed III","Assassin's Creed IV Black Flag","Assassin's Creed Unity","Assassin's Creed Syndicate","Assassin's Creed Origins","Assassin's Creed Odyssey","Assassin's Creed Valhalla","Assassin's Creed Mirage",
+"Call of Duty","Call of Duty 2","Call of Duty 4: Modern Warfare","Call of Duty: Modern Warfare 2","Call of Duty: Black Ops","Call of Duty: Black Ops II","Call of Duty: Warzone","Call of Duty: Modern Warfare (2019)",
+"EA SPORTS FC 24","EA SPORTS FC 25","EA SPORTS FC 26","FIFA 23","FIFA 22","FIFA 21",
+"Mortal Kombat 11","Mortal Kombat 1","Tekken 7","Tekken 8","Street Fighter 6",
+"Fall Guys","Rocket League","Fortnite","Valorant","Counter-Strike 2","Dota 2","Apex Legends","PUBG: BATTLEGROUNDS","The Sims 4","Terraria","Stardew Valley","Among Us","Palworld","Hollow Knight","Silksong","Cuphead","Genshin Impact","Honkai: Star Rail"
+];
+$("#cards").addEventListener("submit",e=>{if(e.target.id!=="watchForm")return;e.preventDefault();const f=new FormData(e.target);const title=String(f.get("title")).trim();const platform=String(f.get("platform"));if(!title)return;if(watchlist.some(w=>w.title.toLowerCase()===title.toLowerCase()&&w.platform===platform)){setStatus("Esse jogo já está na sua lista.");return}const target=Number(f.get("target"))||80;watchlist.push({title,platform,target,url:storeSearchUrl(platform,title)});localStorage.setItem("gdb_watchlist",JSON.stringify(watchlist));render()});
+$("#cards").addEventListener("click",e=>{const rm=e.target.closest("[data-remove-watch]");if(rm){watchlist.splice(Number(rm.dataset.removeWatch),1);localStorage.setItem("gdb_watchlist",JSON.stringify(watchlist));render();return}const b=e.target.closest("[data-fav]");if(b){const item=[...allData.steam,...allData.epic,...allData.xbox,...allData.playstation,...favorites].find(x=>x.id===b.dataset.fav);if(item)saveFav(item)}});
+
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+load();
+</script>
+</body></html>

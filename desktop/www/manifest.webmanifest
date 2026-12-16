@@ -1,0 +1,25 @@
+{
+  "name": "GameDeals BR",
+  "short_name": "GameDeals",
+  "description": "Catálogo de jogos e promoções de Steam, Epic Games, Xbox e PlayStation.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0c0912",
+  "theme_color": "#100b18",
+  "lang": "pt-BR",
+  "icons": [
+    {"src":"icon.ico","sizes":"16x16 32x32 48x48 64x64 128x128 256x256","type":"image/x-icon","purpose":"any"},
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
