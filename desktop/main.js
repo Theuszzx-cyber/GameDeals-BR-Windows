@@ -1,37 +1,30 @@
+const { app, BrowserWindow } = require("electron");
+const path = require("path");
 
-name: Gerar EXE do GameDeals BR
+function createWindow() {
+  const win = new BrowserWindow({
+    width: 1280,
+    height: 800,
+    minWidth: 900,
+    minHeight: 600,
+    autoHideMenuBar: true,
+    webPreferences: {
+      contextIsolation: true,
+      nodeIntegration: false
+    }
+  });
 
-on:
-  workflow_dispatch:
-  push:
+  win.loadFile(path.join(__dirname, "www", "index.html"));
+}
 
-permissions:
-  contents: read
+app.whenReady().then(() => {
+  createWindow();
 
-jobs:
-  windows:
-    runs-on: windows-latest
+  app.on("activate", () => {
+    if (BrowserWindow.getAllWindows().length === 0) createWindow();
+  });
+});
 
-    steps:
-      - name: Baixar projeto
-        uses: actions/checkout@v4
-
-      - name: Preparar Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-
-      - name: Instalar dependências
-        working-directory: "área de trabalho"
-        run: npm install
-
-      - name: Compilar executáveis
-        working-directory: "área de trabalho"
-        run: npm run dist
-
-      - name: Disponibilizar executáveis
-        uses: actions/upload-artifact@v4
-        with:
-          name: GameDeals_BR_Windows
-          path: "área de trabalho/dist/*.exe"
-          if-no-files-found: error
+app.on("window-all-closed", () => {
+  if (process.platform !== "darwin") app.quit();
+});
